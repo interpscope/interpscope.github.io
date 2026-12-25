@@ -29,9 +29,8 @@ nav{display:flex;gap:clamp(18px,2.4vw,36px)}
 nav a{padding:12px 0;text-decoration:none;font-weight:600;font-size:15px}
 nav a:hover{text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:2px}
 
-body{background:#fff;color:#211c5a;overflow:hidden}
-#c{position:fixed;inset:0;width:100%;height:100%;touch-action:pan-y}
-.page{position:relative;z-index:2;min-height:100svh;display:flex;flex-direction:column;justify-content:space-between;padding:clamp(20px,2.6vw,40px) clamp(22px,3.6vw,60px);pointer-events:none}
+body{background:#fff;color:#211c5a}
+.page{position:relative;z-index:2;min-height:100svh;display:flex;flex-direction:column;padding:clamp(20px,2.6vw,40px) clamp(22px,3.6vw,60px);pointer-events:none}
 .page a,.page button{pointer-events:auto}
 nav{gap:4px;margin-right:-12px}nav a{font-size:14px;min-height:44px;padding:0 12px;display:flex;align-items:center}
 .brand{--bh:30px;min-height:44px;display:flex;align-items:center}.brand svg{height:var(--bh)}
@@ -39,7 +38,8 @@ nav{gap:4px;margin-right:-12px}nav a{font-size:14px;min-height:44px;padding:0 12
 .brand,.brand:hover,.brand:focus-visible{width:var(--fw)}
 .brand{overflow:visible}.brand svg,.brand .l{transition:none}.brand svg{transform:none;overflow:visible}.brand .l{opacity:1}.brand.small{width:44px}
 header{display:flex;justify-content:space-between;align-items:center}
-h1{margin:0;font-weight:600;font-size:clamp(38px,4.7vw,80px);line-height:1.04;letter-spacing:-.045em;max-width:9em;text-wrap:balance}
+h1{margin:0;font-weight:600;font-size:clamp(38px,6.2vw,104px);line-height:1.04;letter-spacing:-.045em;max-width:9em;text-wrap:balance}
+main{margin:auto 0;padding:6vh 0 calc(6vh + 44px)}
 .foot{margin-top:clamp(16px,2.4vh,26px)}
 .foot p{margin:0;font-size:clamp(16px,1.15vw,19px);line-height:1.55;max-width:24em;color:#4a467c;text-wrap:balance}
 .soon{color:#a85f00;font-weight:600;display:block;margin-top:clamp(14px,2vh,22px);font-size:clamp(15px,1.05vw,17px);line-height:1.5}
@@ -47,7 +47,6 @@ h1{margin:0;font-weight:600;font-size:clamp(38px,4.7vw,80px);line-height:1.04;le
 </style>
 </head>
 <body>
-<canvas id="c" aria-hidden="true"></canvas>
 <div class="page">
 <header><a class="brand" href="/" data-h="30" aria-label="InterpScope home"></a><nav aria-label="Links"><a href="https://github.com/interpscope">GitHub</a><a href="https://huggingface.co/interpscope">Hugging Face</a></nav></header>
 <main><h1>Look inside AI models and agents</h1><div class="foot"><p>InterpScope makes tools that show what a model did, not just what it said.</p><span class="soon">Coming soon</span></div></main>
@@ -87,49 +86,6 @@ const C=pal('d','#3a358c #5b63d6 #3bb4ad','#3a358c #5b63d6 #3bb4ad','#ffd27a #e7
   el.addEventListener('focus',()=>{if(el.matches(':focus-visible'))open()});el.addEventListener('blur',close);
   setTimeout(()=>{ready=true;if(!over)go(1)},2800);
 }
-const cv=$('#c'),x=cv.getContext('2d');let vw,vh,box;const alpha=1;
-function size(){const d=Math.min(devicePixelRatio||1,2);vw=innerWidth;vh=innerHeight;cv.width=vw*d;cv.height=vh*d;x.setTransform(d,0,0,d,0,0);
-  const m=vw<=900,s=m?Math.min(vw*1.12,vh*.58):Math.min(vh*.84,vw*.53);box={size:s,x:(m?vw*.5:vw*.69)-s*.5,y:m?vh*.1:vh*.07}}
-size();addEventListener('resize',size);
-// 3D iceberg: two convex hulls
-const V=[[-66,-26,2],[-30,-26,36],[24,-26,34],[44,-26,2],[20,-26,-36],[-34,-26,-34],[-80,10,4],[-44,16,44],[14,14,58],[80,6,4],[62,16,-34],[4,16,-56],[-52,18,-38],[-34,60,8],[8,62,34],[60,46,6],[18,60,-32],[8,90,0]],
-T=[[-50,-40,2],[14,-40,2],[-20,-40,28],[-14,-40,-26],[-24,-82,0],[-8,-62,8],[-6,-60,-8]];
-function hull(P){const F=[];for(let i=0;i<P.length;i++)for(let j=i+1;j<P.length;j++)for(let k=j+1;k<P.length;k++){
-  const a=P[i],u=[0,1,2].map(n=>P[j][n]-a[n]),v=[0,1,2].map(n=>P[k][n]-a[n]);let N=[u[1]*v[2]-u[2]*v[1],u[2]*v[0]-u[0]*v[2],u[0]*v[1]-u[1]*v[0]];const l=Math.hypot(...N);if(l<1e-6)continue;N=N.map(n=>n/l);
-  const D=P.map(p=>N[0]*(p[0]-a[0])+N[1]*(p[1]-a[1])+N[2]*(p[2]-a[2]));const hi=Math.max(...D),lo=Math.min(...D);if(hi>.01&&lo<-.01)continue;if(hi>.01)N=N.map(n=>-n);
-  const on=P.map((p,n)=>n).filter(n=>Math.abs(D[n])<.01),key=on.join();if(F.some(f=>f.key===key))continue;
-  const c=[0,1,2].map(n=>on.reduce((s,q)=>s+P[q][n],0)/on.length),e=u.map(n=>n/Math.hypot(...u)),w=[N[1]*e[2]-N[2]*e[1],N[2]*e[0]-N[0]*e[2],N[0]*e[1]-N[1]*e[0]];
-  on.sort((p,q)=>{const A=r=>Math.atan2(w.reduce((s,n,m)=>s+n*(P[r][m]-c[m]),0),e.reduce((s,n,m)=>s+n*(P[r][m]-c[m]),0));return A(p)-A(q)});F.push({key,i:on,N,d:N[0]*a[0]+N[1]*a[1]+N[2]*a[2]})}return F}
-const HB=hull(V),HT=hull(T);
-let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
-const reach=(y,th)=>{let r=1e3;for(const f of HB){const k=f.N[0]*Math.cos(th)+f.N[2]*Math.sin(th);if(k>1e-3)r=Math.min(r,(f.d-f.N[1]*y)/k)}return Math.max(0,r)};
-const LY=11,TH=Array.from({length:22},(_,i)=>{let a=rnd()*6.283,r=Math.sqrt(rnd());return{hot:i%7===2,p:Array.from({length:LY},(_,l)=>{const y=mix(-22,80,l/(LY-1));a+=(rnd()-.5)*.6;r=clamp(r+(rnd()-.5)*.34,.05,.9);const R=reach(y,a)*r;return[Math.cos(a)*R,y,Math.sin(a)*R]})}});
-const lens={x:0,y:0,on:0,last:-1e9};
-addEventListener('pointermove',e=>{lens.tx=e.clientX;lens.ty=e.clientY;lens.last=performance.now()});
-function rot(p,a,b){const c=Math.cos(a),s=Math.sin(a),X=p[0]*c+p[2]*s,Z=-p[0]*s+p[2]*c,cb=Math.cos(b),sb=Math.sin(b);return[X,p[1]*cb-Z*sb,p[1]*sb+Z*cb]}
-function draw(now){
-  const k=box.size/200,cx=box.x+box.size/2,cy=box.y+box.size/2,t=now/1000+5,ang=calm.matches?.74:Math.sin(t*.16)*.95,til=.1;
-  const pr=p=>{const q=rot(p,ang,til),z=1+q[2]/900;return[cx+q[0]*k*z,cy+q[1]*k*z,q[2]]};
-  x.globalAlpha=1;x.fillStyle='#fff';x.fillRect(0,0,vw,vh);
-  if(now-lens.last>2600||lens.tx==null){lens.tx=cx+Math.cos(t*.5)*box.size*.2;lens.ty=box.y+box.size*(.6+Math.sin(t*.73)*.13)}
-  {const ox=cx,oy=box.y+box.size*.56,dx=lens.tx-ox,dy=lens.ty-oy,l=Math.hypot(dx,dy),mx=box.size*.2;if(l>mx){lens.tx=ox+dx/l*mx;lens.ty=oy+dy/l*mx}}
-  if(!lens.x){lens.x=lens.tx;lens.y=lens.ty}lens.x+=(lens.tx-lens.x)*.09;lens.y+=(lens.ty-lens.y)*.09;const R=box.size*.165;
-  const shell=(P,H,tip,mode)=>{const q=P.map(pr);const fs=H.map(f=>({f,n:rot(f.N,ang,til),z:f.i.reduce((s,i)=>s+q[i][2],0)/f.i.length})).sort((a,b)=>a.z-b.z);
-    for(const {f,n} of fs){const front=n[2]>0;if(mode==='edge'){x.globalAlpha=alpha*(front?.55:.2);x.strokeStyle=tip?'#ffb23e':'#fff';x.lineWidth=1}
-      const li=clamp(.62+n[0]*-.12+n[1]*-.3+n[2]*.2,.3,1);
-      x.beginPath();f.i.forEach((i,j)=>j?x.lineTo(q[i][0],q[i][1]):x.moveTo(q[i][0],q[i][1]));x.closePath();
-      if(mode==='edge'){x.stroke();continue}
-      const m=clamp(.5+n[0]*1.5),c=tip?[255,178+(li-.7)*70,62+(li-.7)*90]:[mix(214,61,m),mix(222,214,m),mix(250,192,m)];
-      x.fillStyle=`rgb(${c.map((v,i)=>v*mix(.55,1,li)+[27,23,76][i]*(1-mix(.55,1,li)))})`;if(!front)continue;x.globalAlpha=1;x.fill();x.strokeStyle=x.fillStyle;x.lineWidth=.8;x.stroke()}};
-  const inner=b=>{const w=((t*2.1)%(LY+5))-2;for(const h of TH){const q=h.p.map(pr);x.strokeStyle=h.hot?'#e8923a':'#5b63d6';x.lineWidth=h.hot?1.5:.9;
-      for(let l=0;l<LY-1;l++){const e=Math.exp(-((l-w)**2)*.55);x.globalAlpha=alpha*b*(.5+.35*e);x.beginPath();x.moveTo(q[l][0],q[l][1]);x.lineTo(q[l+1][0],q[l+1][1]);x.stroke()}
-      x.fillStyle=h.hot?'#e8923a':'#3a358c';for(let l=0;l<LY;l++){const e=Math.exp(-((l-w)**2)*.55);x.globalAlpha=alpha*b*(.75+.25*e);x.beginPath();x.arc(q[l][0],q[l][1],(h.hot?2.3:1.7)+e*.7,0,7);x.fill()}}};
-  x.save();x.beginPath();x.rect(0,0,vw,vh);x.moveTo(lens.x+R,lens.y);x.arc(lens.x,lens.y,R,0,Math.PI*2,true);x.clip();shell(V,HB,0);shell(T,HT,1);x.restore();
-  x.save();x.beginPath();x.arc(lens.x,lens.y,R,0,7);x.clip();x.globalAlpha=alpha;x.fillStyle='#fbfbff';x.fillRect(0,0,vw,vh);x.translate(lens.x,lens.y);x.scale(1.45,1.45);x.translate(-lens.x,-lens.y);inner(1);x.restore();
-  x.strokeStyle='#3a358c';x.lineWidth=2;x.beginPath();x.arc(lens.x,lens.y,R,0,7);x.stroke();
-
-}
-(function loop(now){if(!document.hidden)draw(now||0);requestAnimationFrame(loop)})(performance.now());
 </script>
 </body>
 </html>
