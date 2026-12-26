@@ -68,18 +68,16 @@ function brand(C){
 const grad=(p,ink,T,A,B)=>'<defs>'+W.g.map((g,i)=>[ink,g[1]-26,4,g[1]+30,-72,'t'+i]).concat([[T,52,60,108,40],[A,22,100,112,140],[B,84,90,176,130]].map((a,i)=>[...a,i])).map(([c,x1,y1,x2,y2,k])=>`<linearGradient id="${p}${k}" gradientUnits="userSpaceOnUse" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}">${c.split(' ').map((q,j,l)=>`<stop offset="${j/(l.length-1)}" stop-color="${q}"/>`).join('')}</linearGradient>`).join('')+'</defs>';
 const pal=(p,ink,T,A,B,alt)=>({id:p,alt,defs:grad(p,ink,T,A,B),tip:`url(#${p}0)`,a:`url(#${p}1)`,b:`url(#${p}2)`});
 const C=pal('d','#000 #000','#3a358c #5b63d6 #3bb4ad','#ffd27a #e79a45 #c9626a #6a4aa8','#4a55c8 #3392b4 #3bb4ad #a2ecd6');if(innerWidth<480)$('.brand').dataset.h=innerWidth<375?15:17;brand(C);
-// The name shows in full, then its letters slide into the iceberg, which settles inside a circle. Hover or focus opens it again.
+// The name shows in full, then its letters slide into the iceberg, which settles at the left edge. Hover or focus opens it again.
 {
   const el=$('.brand'),svg=el.querySelector('svg'),L=[...svg.querySelectorAll('.l')],B=svg.querySelector('.berg');
-  const s=el.dataset.h/(W.y1-W.y0),bc=W.ox+100*W.k,far=Math.max(...W.g.map(g=>Math.abs(g[1]-bc))),k2=44/(240*s),ex=W.x0+22/s-100*k2,ey=(W.y0+W.y1)/2-104*k2;
-  B.insertAdjacentHTML('afterbegin','<defs><linearGradient id="ring" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#3a358c"/><stop offset=".5" stop-color="#5b63d6"/><stop offset="1" stop-color="#3bb4ad"/></linearGradient></defs><circle cx="100" cy="104" r="115" fill="none" stroke="url(#ring)" stroke-width="9" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1" transform="rotate(-90 100 104)" opacity="0"/>');
-  const ring=B.querySelector('circle');let p=0,to=0,last=0,run=false;
+  const s=el.dataset.h/(W.y1-W.y0),bc=W.ox+100*W.k,far=Math.max(...W.g.map(g=>Math.abs(g[1]-bc))),k2=44/(240*s),ex=W.x0-20*k2,ey=(W.y0+W.y1)/2-104*k2;
+  let p=0,to=0,last=0,run=false;
   const paint=()=>{
     L.forEach((n,i)=>{const c=W.g[i][1],d=Math.abs(c-bc)/far,q=ease(clamp((p-d*.18)/.42));n.style.opacity=1-clamp((q-.5)/.5);n.setAttribute('transform',`translate(${(bc-c)*q} ${-q*18}) translate(${c} 0) scale(${1-q*.8}) translate(${-c} 0)`)});
-    const m=ease(clamp((p-.42)/.38)),o=ease(clamp((p-.66)/.34));
-    B.setAttribute('transform',`translate(${mix(W.ox,ex,m)} ${mix(W.oy,ey,m)}) scale(${mix(W.k,k2,m)})`);
-    ring.setAttribute('stroke-dashoffset',1-o);ring.setAttribute('opacity',o>0?1:0)};
-  const step=now=>{const d=Math.min(now-last,40)/(to?1500:800);last=now;p=calm.matches?to:clamp(p+(to?d:-d));paint();if(p!==to)requestAnimationFrame(step);else run=false};
+    const m=ease(clamp((p-.45)/.55));
+    B.setAttribute('transform',`translate(${mix(W.ox,ex,m)} ${mix(W.oy,ey,m)}) scale(${mix(W.k,k2,m)})`);};
+  const step=now=>{const d=Math.min(now-last,40)/(to?1200:800);last=now;p=calm.matches?to:clamp(p+(to?d:-d));paint();if(p!==to)requestAnimationFrame(step);else run=false};
   const go=v=>{to=v;el.classList.toggle('small',!!v);if(!run){run=true;last=performance.now();requestAnimationFrame(step)}};
   let over=false,ready=false;const open=()=>{over=true;go(0)},close=()=>{over=false;if(ready)go(1)};
   el.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')open()});el.addEventListener('pointerleave',close);
