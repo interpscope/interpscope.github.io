@@ -45,21 +45,22 @@ main{margin:auto;text-align:center;padding:6vh 0 calc(6vh + 44px)}
 .foot p{margin:0 auto;font-size:clamp(16px,1.15vw,19px);line-height:1.55;max-width:24em;color:#c9c9c9;text-wrap:balance}
 .soon{color:#ffb469;font-weight:600;display:block;margin-top:clamp(14px,2vh,22px);font-size:clamp(15px,1.05vw,17px);line-height:1.5}
 @media (max-width:900px){h1{font-size:clamp(34px,9.6vw,56px)}}
-/* menu bar: links on wide screens, three lines at 900px and below */
+/* menu bar: links on wide screens, three lines at 1000px and below */
 header{position:relative;z-index:5;margin:0 calc(-1*clamp(22px,3.6vw,60px));padding:0 clamp(22px,3.6vw,60px);height:72px;flex:none;border-bottom:1px solid #ffffff24}
 nav a{white-space:nowrap}
 nav a[aria-current]{color:#ffb469}h1:focus{outline:0}.soon[hidden]{display:none}.foot a{color:#fff;font-weight:600;text-underline-offset:5px;display:inline-block;padding:10px 0}
-.cta{border:1px solid #ffffff80;border-radius:8px}
-@media (min-width:901px){nav{margin-right:0}.cta{margin-left:10px}}
+nav .cta,nav .cta[aria-current]{background:#fff;color:#000;border-radius:8px}
+.brand,.burger{z-index:3}.brand{position:relative}
+@media (min-width:1001px){nav{position:absolute;inset:0;margin:0;justify-content:center;align-items:center;pointer-events:none}.cta{position:absolute;right:clamp(22px,3.6vw,60px)}}
 .burger{display:none;width:44px;height:44px;margin-right:-10px;padding:0 10px;border:0;background:none;color:#fff;cursor:pointer;flex-direction:column;justify-content:center;gap:6px}
 .burger i{display:block;height:2px;border-radius:2px;background:currentColor;transition:transform .25s,opacity .2s}
 .open .burger i:nth-child(1){transform:translateY(8px) rotate(45deg)}.open .burger i:nth-child(2){opacity:0}.open .burger i:nth-child(3){transform:translateY(-8px) rotate(-45deg)}
-@media (max-width:900px){
-header{height:64px}.burger{display:flex}
-nav{position:absolute;top:100%;left:0;right:0;margin:0;padding:8px calc(clamp(22px,3.6vw,60px) - 12px) 14px;flex-direction:column;gap:0;background:#0d0d0d;border-bottom:1px solid #ffffff24;visibility:hidden;opacity:0;transform:translateY(-8px);transition:opacity .22s,transform .28s,visibility .28s}
-.open nav{visibility:visible;opacity:1;transform:none}
+@media (max-width:1000px){
+header{height:64px}.burger{display:flex;position:relative}.open{overflow:hidden}
+nav{position:fixed;inset:0;margin:0;padding:72px 24px 24px;flex-direction:column;align-items:center;justify-content:safe center;gap:0;overflow:auto;background:#080808 linear-gradient(100deg,#20140b,#080808 48%,#091d18);visibility:hidden;opacity:0;transition:opacity .22s,visibility .22s}
+.open nav{visibility:visible;opacity:1}
 nav a{font-size:17px;min-height:52px;padding:0 12px}
-.cta{margin:10px 12px 6px;min-height:48px;justify-content:center}
+nav .cta{margin-top:14px;min-height:48px;padding:0 32px}
 }
 @media (prefers-reduced-motion:reduce){nav,.burger i{transition:none!important}}
 </style>
@@ -130,7 +131,7 @@ const C=pal('d','#fff #fff','#3a358c #5b63d6 #3bb4ad','#ffd27a #e79a45 #c9626a #
   m.addEventListener('click',()=>set(!b.classList.contains('open')));
   document.addEventListener('keydown',e=>{if(e.key==='Escape'&&b.classList.contains('open')){set(false);m.focus()}});
   document.addEventListener('click',e=>{if(!e.target.closest('header')||e.target.closest('nav a'))set(false)});
-  matchMedia('(max-width:900px)').addEventListener('change',()=>set(false));
+  matchMedia('(max-width:1000px)').addEventListener('change',()=>set(false));
 }
 </script>
 </body>
