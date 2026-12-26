@@ -45,11 +45,24 @@ main{margin:auto;text-align:center;padding:6vh 0 calc(6vh + 44px)}
 .foot p{margin:0 auto;font-size:clamp(16px,1.15vw,19px);line-height:1.55;max-width:24em;color:#c9c9c9;text-wrap:balance}
 .soon{color:#ffb469;font-weight:600;display:block;margin-top:clamp(14px,2vh,22px);font-size:clamp(15px,1.05vw,17px);line-height:1.5}
 @media (max-width:900px){h1{font-size:clamp(34px,9.6vw,56px)}}
+/* menu bar: links on wide screens, three lines at 900px and below */
+header{position:relative;z-index:5;margin:0 calc(-1*clamp(22px,3.6vw,60px));padding:0 clamp(22px,3.6vw,60px) 18px;border-bottom:1px solid #ffffff24}
+nav a{white-space:nowrap}
+.burger{display:none;width:44px;height:44px;margin-right:-10px;padding:0 10px;border:0;background:none;color:#fff;cursor:pointer;flex-direction:column;justify-content:center;gap:6px}
+.burger i{display:block;height:2px;border-radius:2px;background:currentColor;transition:transform .25s,opacity .2s}
+.open .burger i:nth-child(1){transform:translateY(8px) rotate(45deg)}.open .burger i:nth-child(2){opacity:0}.open .burger i:nth-child(3){transform:translateY(-8px) rotate(-45deg)}
+@media (max-width:900px){
+header{padding-bottom:12px}.burger{display:flex}
+nav{position:absolute;top:100%;left:0;right:0;margin:0;padding:8px calc(clamp(22px,3.6vw,60px) - 12px) 14px;flex-direction:column;gap:0;background:#0d0d0d;border-bottom:1px solid #ffffff24;visibility:hidden;opacity:0;transform:translateY(-8px);transition:opacity .22s,transform .28s,visibility .28s}
+.open nav{visibility:visible;opacity:1;transform:none}
+nav a{font-size:17px;min-height:52px;padding:0 12px}
+}
+@media (prefers-reduced-motion:reduce){nav,.burger i{transition:none!important}}
 </style>
 </head>
 <body>
 <div class="page">
-<header><a class="brand" href="/" data-h="22" aria-label="InterpScope home"></a><nav aria-label="Links"><a href="https://github.com/interpscope">GitHub</a><a href="https://huggingface.co/interpscope">Hugging Face</a></nav></header>
+<header><a class="brand" href="/" data-h="22" aria-label="InterpScope home"></a><button class="burger" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><i></i><i></i><i></i></button><nav id="menu" aria-label="Main"><a href="https://github.com/interpscope">GitHub</a><a href="https://huggingface.co/interpscope">Hugging Face</a></nav></header>
 <main><h1>Look inside AI models and agents</h1><div class="foot"><p>InterpScope makes tools that show what a model did, not just what it said.</p><span class="soon">Coming soon</span></div></main>
 </div>
 <script>
@@ -86,6 +99,15 @@ const C=pal('d','#fff #fff','#3a358c #5b63d6 #3bb4ad','#ffd27a #e79a45 #c9626a #
   el.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')open()});el.addEventListener('pointerleave',close);
   el.addEventListener('focus',()=>{if(el.matches(':focus-visible'))open()});el.addEventListener('blur',close);
   setTimeout(()=>{ready=true;if(!over)go(1)},2800);
+}
+// Menu button for narrow screens. Escape, a click outside or a click on a link closes it.
+{
+  const b=document.body,m=$('.burger');
+  const set=o=>{b.classList.toggle('open',o);m.setAttribute('aria-expanded',o);m.setAttribute('aria-label',o?'Close menu':'Open menu')};
+  m.addEventListener('click',()=>set(!b.classList.contains('open')));
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&b.classList.contains('open')){set(false);m.focus()}});
+  document.addEventListener('click',e=>{if(!e.target.closest('header')||e.target.closest('nav a'))set(false)});
+  matchMedia('(max-width:900px)').addEventListener('change',()=>set(false));
 }
 </script>
 </body>
