@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>InterpScope</title>
 <meta name="description" content="InterpScope makes tools for looking inside AI models and agents. Coming soon.">
-<meta name="theme-color" content="#fff3e6">
+<meta name="theme-color" content="#080808">
 <meta property="og:title" content="InterpScope">
 <meta property="og:description" content="InterpScope makes tools for looking inside AI models and agents. Coming soon.">
 <meta property="og:url" content="https://interpscope.com/">
@@ -29,8 +29,8 @@ nav{display:flex;gap:clamp(18px,2.4vw,36px)}
 nav a{padding:12px 0;text-decoration:none;font-weight:600;font-size:15px}
 nav a:hover{text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:2px}
 
-html{min-height:100%;background:#fffdf8 linear-gradient(100deg,#ffecd8,#fffdf8 48%,#dcf5ed) no-repeat}
-body{color:#000}
+html{min-height:100%;color-scheme:dark;background:#080808 linear-gradient(100deg,#20140b,#080808 48%,#091d18) no-repeat}
+body{color:#fff}
 .page{position:relative;z-index:2;min-height:100svh;display:flex;flex-direction:column;padding:clamp(20px,2.6vw,29px) clamp(22px,3.6vw,60px);pointer-events:none}
 .page a,.page button{pointer-events:auto}
 nav{gap:4px;margin-right:-12px}nav a{font-size:14px;min-height:44px;padding:0 12px;display:flex;align-items:center}
@@ -42,8 +42,8 @@ header{display:flex;justify-content:space-between;align-items:center}
 h1{margin:0 auto;font-weight:600;font-size:clamp(38px,6.2vw,104px);line-height:1.04;letter-spacing:-.045em;max-width:9em;text-wrap:balance}
 main{margin:auto;text-align:center;padding:6vh 0 calc(6vh + 44px)}
 .foot{margin-top:clamp(16px,2.4vh,26px)}
-.foot p{margin:0 auto;font-size:clamp(16px,1.15vw,19px);line-height:1.55;max-width:24em;color:#444;text-wrap:balance}
-.soon{color:#8f4f00;font-weight:600;display:block;margin-top:clamp(14px,2vh,22px);font-size:clamp(15px,1.05vw,17px);line-height:1.5}
+.foot p{margin:0 auto;font-size:clamp(16px,1.15vw,19px);line-height:1.55;max-width:24em;color:#c9c9c9;text-wrap:balance}
+.soon{color:#ffb469;font-weight:600;display:block;margin-top:clamp(14px,2vh,22px);font-size:clamp(15px,1.05vw,17px);line-height:1.5}
 @media (max-width:900px){h1{font-size:clamp(34px,9.6vw,56px)}}
 </style>
 </head>
@@ -65,10 +65,10 @@ function brand(C){
   el.innerHTML=`<svg viewBox="${W.x0} ${W.y0} ${W.x1-W.x0} ${W.y1-W.y0}" aria-hidden="true">${wordSVG(C)}</svg>`;
 }
 
-// logo gradients for a white page
+// logo gradients for a black page
 const grad=(p,ink,T,A,B)=>'<defs>'+W.g.map((g,i)=>[ink,g[1]-26,4,g[1]+30,-72,'t'+i]).concat([[T,52,60,108,40],[A,22,100,112,140],[B,84,90,176,130]].map((a,i)=>[...a,i])).map(([c,x1,y1,x2,y2,k])=>`<linearGradient id="${p}${k}" gradientUnits="userSpaceOnUse" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}">${c.split(' ').map((q,j,l)=>`<stop offset="${j/(l.length-1)}" stop-color="${q}"/>`).join('')}</linearGradient>`).join('')+'</defs>';
 const pal=(p,ink,T,A,B,alt)=>({id:p,alt,defs:grad(p,ink,T,A,B),tip:`url(#${p}0)`,a:`url(#${p}1)`,b:`url(#${p}2)`});
-const C=pal('d','#000 #000','#3a358c #5b63d6 #3bb4ad','#ffd27a #e79a45 #c9626a #6a4aa8','#4a55c8 #3392b4 #3bb4ad #a2ecd6');if(innerWidth<480)$('.brand').dataset.h=innerWidth<375?15:17;brand(C);
+const C=pal('d','#fff #fff','#3a358c #5b63d6 #3bb4ad','#ffd27a #e79a45 #c9626a #6a4aa8','#4a55c8 #3392b4 #3bb4ad #a2ecd6');if(innerWidth<480)$('.brand').dataset.h=innerWidth<375?15:17;brand(C);
 // The name shows in full, then its letters slide into the iceberg, which settles at the left edge. Hover or focus opens it again.
 {
   const el=$('.brand'),svg=el.querySelector('svg'),L=[...svg.querySelectorAll('.l')],B=svg.querySelector('.berg');
