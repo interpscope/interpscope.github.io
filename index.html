@@ -65,9 +65,9 @@ function brand(C){
 }
 
 // logo gradients for a white page
-const grad=(p,ink,T,A,B)=>'<defs>'+W.g.map((g,i)=>[i===5?'#c9626a #e79a45 #f9bd62':ink,g[1]-26,4,g[1]+30,-72,'t'+i]).concat([[T,52,60,108,40],[A,22,100,112,140],[B,84,90,176,130]].map((a,i)=>[...a,i])).map(([c,x1,y1,x2,y2,k])=>`<linearGradient id="${p}${k}" gradientUnits="userSpaceOnUse" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}">${c.split(' ').map((q,j,l)=>`<stop offset="${j/(l.length-1)}" stop-color="${q}"/>`).join('')}</linearGradient>`).join('')+'</defs>';
+const grad=(p,ink,T,A,B)=>'<defs>'+W.g.map((g,i)=>[ink,g[1]-26,4,g[1]+30,-72,'t'+i]).concat([[T,52,60,108,40],[A,22,100,112,140],[B,84,90,176,130]].map((a,i)=>[...a,i])).map(([c,x1,y1,x2,y2,k])=>`<linearGradient id="${p}${k}" gradientUnits="userSpaceOnUse" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}">${c.split(' ').map((q,j,l)=>`<stop offset="${j/(l.length-1)}" stop-color="${q}"/>`).join('')}</linearGradient>`).join('')+'</defs>';
 const pal=(p,ink,T,A,B,alt)=>({id:p,alt,defs:grad(p,ink,T,A,B),tip:`url(#${p}0)`,a:`url(#${p}1)`,b:`url(#${p}2)`});
-const C=pal('d','#3a358c #5b63d6 #3bb4ad','#3a358c #5b63d6 #3bb4ad','#ffd27a #e79a45 #c9626a #6a4aa8','#4a55c8 #3392b4 #3bb4ad #a2ecd6');if(innerWidth<480)$('.brand').dataset.h=innerWidth<375?15:17;brand(C);
+const C=pal('d','#000 #000','#3a358c #5b63d6 #3bb4ad','#ffd27a #e79a45 #c9626a #6a4aa8','#4a55c8 #3392b4 #3bb4ad #a2ecd6');if(innerWidth<480)$('.brand').dataset.h=innerWidth<375?15:17;brand(C);
 // The name shows in full, then its letters slide into the iceberg, which settles inside a circle. Hover or focus opens it again.
 {
   const el=$('.brand'),svg=el.querySelector('svg'),L=[...svg.querySelectorAll('.l')],B=svg.querySelector('.berg');
